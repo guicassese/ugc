@@ -202,6 +202,7 @@ section{scroll-margin-top:72px}
 .elogio blockquote{font-family:var(--serif);font-size:18px;line-height:1.5;flex:1}
 .elogio cite{align-self:flex-start;margin-top:18px;font-style:normal;font-family:var(--big);font-weight:900;font-size:22px;text-transform:uppercase;background:var(--yellow);color:var(--ink);padding:2px 12px;border-radius:6px}
 .elogio small{display:block;margin-top:6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.elogios:empty{display:none}
 .elogio img{width:100%;border-radius:8px;border:2px solid var(--ink)}
 .elogio .gap{min-height:170px;flex:1;border-radius:10px}
 .marcas-lista{display:flex;flex-wrap:wrap;gap:6px 32px;margin-top:12px}
@@ -330,7 +331,7 @@ section{scroll-margin-top:72px}
       <li><a href="#sobre">Sobre mim</a></li>
       <li><a href="#destaques">Destaques</a></li>
       <li><a href="#nichos">Nichos</a></li>
-      <li><a href="#marcas">O que as marcas falam</a></li>
+      <li><a href="#marcas">Marcas</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
     <a class="btn btn-y" href="#contato">Bora trabalhar</a>
@@ -340,7 +341,7 @@ section{scroll-margin-top:72px}
     <a href="#sobre">Sobre mim</a>
     <a href="#destaques">Destaques</a>
     <a href="#nichos">Nichos</a>
-    <a href="#marcas">O que as marcas falam</a>
+    <a href="#marcas">Marcas</a>
     <a href="#contato">Contato</a>
     <a class="btn btn-y" href="#contato">Bora trabalhar</a>
   </nav>
@@ -463,7 +464,7 @@ section{scroll-margin-top:72px}
 
   <!-- 5. O QUE AS MARCAS FALAM -->
   <section class="sec feedback" id="marcas">
-    <div class="selo-feed" aria-hidden="true">
+    <div class="selo-feed" aria-hidden="true" hidden>
       <svg viewBox="0 0 200 200" class="gira">
         <defs><path id="circFeed" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
         <circle cx="100" cy="100" r="98" fill="#FBF6EA" stroke="#151515" stroke-width="3"/>
@@ -472,8 +473,8 @@ section{scroll-margin-top:72px}
       </svg>
     </div>
     <div class="wrap">
-      <p class="kicker">Depoimentos</p>
-      <h2 class="h2"><span class="aspas" aria-hidden="true">“</span>O que as marcas falam</h2>
+      <p class="kicker">Parcerias</p>
+      <h2 class="h2">Marcas que confiam no meu trabalho</h2>
       <div class="elogios" id="elogios"></div>
       <p class="kicker">Marcas que já atendi</p>
       <ul class="marcas-lista" id="marcasLista"></ul>
@@ -786,7 +787,7 @@ function montar(){
 
   // 5. o que as marcas falam
   var ew = $('elogios');
-  DADOS.elogios.slice(0, 3).forEach(function(e){
+  DADOS.elogios.filter(function(e){ return e.texto || e.print; }).slice(0, 3).forEach(function(e){
     var c = el('div', 'elogio');
     if (e.texto){
       c.appendChild(el('blockquote', '', e.texto));
@@ -908,7 +909,7 @@ const DADOS = {
   umami: "",
 
   // Aparece na capa: "UGC creator de ..."
-  nichosResumo: "moda, casa, comida, fitness, tech e pet",
+  nichosResumo: "moda, casa, comida, tecnologia e cuidados pessoais",
 
   // Sua frase: o que você faz pela marca.
   frase: "Conteúdo real que conecta e converte, direto da rotina de um pai que usa de verdade",
@@ -926,8 +927,9 @@ const DADOS = {
 
   // Sobre mim: um parágrafo por linha, em primeira pessoa.
   sobreTexto: [
-    "Eu sou o Guillermo, pai de 2 e casado. Argentino, morando em Panambi, RS.",
-    "Gravo da minha rotina de verdade: casa, família, trabalho e o dia a dia de quem usa o produto antes de falar dele. Por isso marcas de moda, casa, comida, fitness, tech e pet combinam comigo: eu sou cliente delas."
+    "Sou o Gui Cassese: argentino, morando em Panambi, no interior do Rio Grande do Sul. Casado, pai de dois e UGC creator trilíngue, gravo em português, espanhol e inglês.",
+    "Gravo da minha rotina de verdade: casa, cozinha, trabalho e família. Uso o produto antes de falar dele, por isso o vídeo soa como dica de amigo, não como propaganda.",
+    "Já criei conteúdo pra Clear, Vivo + Starlink, Tetra Pak, Cif e O Boticário, além de marcas do Sul. Cuido do roteiro, da gravação e da edição, e entrego pronto pra postar ou anunciar."
   ],
 
   // Os 3 diferenciais da faixa preta "O que eu faço pela sua marca".
@@ -941,43 +943,36 @@ const DADOS = {
   // titulo: curto | nicho | formato: ADS, review, unboxing, tutorial ou nativo
   // video: arquivo .mp4 | capa: imagem antes de tocar (opcional) | res: resultado real (ex.: "116 vendas") ou ""
   destaques: [
-    { titulo: "", nicho: "", formato: "", video: "midia/destaques/1.mp4", capa: "", res: "" },
-    { titulo: "", nicho: "", formato: "", video: "midia/destaques/2.mp4", capa: "", res: "" },
-    { titulo: "", nicho: "", formato: "", video: "midia/destaques/3.mp4", capa: "", res: "" }
+    { titulo: "Clear Men",       nicho: "cuidados pessoais", formato: "UGC", video: "midia/videos/clear-men.mp4",     capa: "", res: "" },
+    { titulo: "Vivo + Starlink", nicho: "tecnologia",        formato: "UGC", video: "midia/videos/vivo-starlink.mp4", capa: "", res: "" },
+    { titulo: "Tetra Pak",       nicho: "alimentos",         formato: "UGC", video: "midia/videos/tetra-pak.mp4",     capa: "", res: "" }
   ],
 
   // Uma aba por nicho. pasta = nome da pasta em midia/nichos.
   // Cada nicho precisa de pelo menos 3 vídeos. Pra adicionar, copie uma linha { titulo, video }.
-  // O link pra mandar nas plataformas é: SEU-SITE/?c=nome-da-pasta (ex.: ?c=casa-e-decoracao)
+  // O link pra mandar nas plataformas é: SEU-SITE/?c=nome-da-pasta (ex.: ?c=casa)
   nichos: [
-    { nome: "Moda", pasta: "moda", videos: [
-      { titulo: "Moda 01", video: "midia/nichos/moda/1.mp4" },
-      { titulo: "Moda 02", video: "midia/nichos/moda/2.mp4" },
-      { titulo: "Moda 03", video: "midia/nichos/moda/3.mp4" } ] },
-    { nome: "Casa e decoração", pasta: "casa-e-decoracao", videos: [
-      { titulo: "Casa 01", video: "midia/nichos/casa-e-decoracao/1.mp4" },
-      { titulo: "Casa 02", video: "midia/nichos/casa-e-decoracao/2.mp4" },
-      { titulo: "Casa 03", video: "midia/nichos/casa-e-decoracao/3.mp4" } ] },
     { nome: "Comida", pasta: "comida", videos: [
-      { titulo: "Comida 01", video: "midia/nichos/comida/1.mp4" },
-      { titulo: "Comida 02", video: "midia/nichos/comida/2.mp4" },
-      { titulo: "Comida 03", video: "midia/nichos/comida/3.mp4" } ] },
-    { nome: "Fitness", pasta: "fitness", videos: [
-      { titulo: "Fitness 01", video: "midia/nichos/fitness/1.mp4" },
-      { titulo: "Fitness 02", video: "midia/nichos/fitness/2.mp4" },
-      { titulo: "Fitness 03", video: "midia/nichos/fitness/3.mp4" } ] },
-    { nome: "Tech", pasta: "tech", videos: [
-      { titulo: "Tech 01", video: "midia/nichos/tech/1.mp4" },
-      { titulo: "Tech 02", video: "midia/nichos/tech/2.mp4" },
-      { titulo: "Tech 03", video: "midia/nichos/tech/3.mp4" } ] },
-    { nome: "Pet", pasta: "pet", videos: [
-      { titulo: "Pet 01", video: "midia/nichos/pet/1.mp4" },
-      { titulo: "Pet 02", video: "midia/nichos/pet/2.mp4" },
-      { titulo: "Pet 03", video: "midia/nichos/pet/3.mp4" } ] }
+      { titulo: "Café Alto Uruguai", video: "midia/videos/cafe-alto-uruguai.mp4" },
+      { titulo: "Sorvete Eskimó",    video: "midia/videos/sorvete-eskimo.mp4" },
+      { titulo: "Becel",             video: "midia/videos/becel.mp4" } ] },
+    { nome: "Casa", pasta: "casa", videos: [
+      { titulo: "Cif",        video: "midia/videos/cif.mp4" },
+      { titulo: "Tupperware", video: "midia/videos/tupperware.mp4" },
+      { titulo: "Tetra Pak",  video: "midia/videos/tetra-pak.mp4" } ] },
+    { nome: "Moda e presentes", pasta: "moda", videos: [
+      { titulo: "Camisa Vista Grenal",     video: "midia/videos/vista-grenal.mp4" },
+      { titulo: "Estilo Confecções",       video: "midia/videos/estilo-confeccoes.mp4" },
+      { titulo: "Dia dos Pais · Cotripal", video: "midia/videos/cotripal-dia-dos-pais.mp4" } ] },
+    { nome: "Tecnologia e cuidados", pasta: "tecnologia", videos: [
+      { titulo: "Vivo + Starlink", video: "midia/videos/vivo-starlink.mp4" },
+      { titulo: "Clear Men",       video: "midia/videos/clear-men.mp4" },
+      { titulo: "Tetra Pak",       video: "midia/videos/tetra-pak.mp4" } ] }
   ],
 
   // Depoimentos REAIS das marcas (nunca invente). texto = a frase; marca = nome; detalhe = contexto
   // (ex.: "Campanha de verão · 3 vídeos"). print = imagem do print, se preferir (ex.: "midia/print-cif.jpg").
+  // Enquanto estiverem vazios, o bloco de depoimentos fica escondido.
   elogios: [
     { texto: "", marca: "", detalhe: "", print: "" },
     { texto: "", marca: "", detalhe: "", print: "" },
@@ -986,10 +981,18 @@ const DADOS = {
 
   // Marcas que você já atendeu. logo = arquivo em midia/logos (se não existir, aparece o nome em texto).
   marcas: [
-    { nome: "Cif",       logo: "midia/logos/cif.png" },
-    { nome: "Clear",     logo: "midia/logos/clear.png" },
-    { nome: "Wahl",      logo: "midia/logos/wahl.png" },
-    { nome: "Tetra Pak", logo: "midia/logos/tetra-pak.png" }
+    { nome: "Clear",             logo: "midia/logos/clear.jpg" },
+    { nome: "Vivo + Starlink",   logo: "midia/logos/vivo-starlink.jpg" },
+    { nome: "Tetra Pak",         logo: "midia/logos/tetra-pak.jpg" },
+    { nome: "Cif",               logo: "midia/logos/cif.jpg" },
+    { nome: "O Boticário",       logo: "midia/logos/o-boticario.jpg" },
+    { nome: "Becel",             logo: "midia/logos/becel.png" },
+    { nome: "Tupperware",        logo: "midia/logos/tupperware.png" },
+    { nome: "Eskimó",            logo: "midia/logos/eskimo.png" },
+    { nome: "Café Alto Uruguai", logo: "midia/logos/cafe-alto-uruguai.png" },
+    { nome: "Vista Grenal",      logo: "midia/logos/vista-grenal.jpg" },
+    { nome: "Atacado Cotripal",  logo: "midia/logos/cotripal.png" },
+    { nome: "Wahl",              logo: "" }
   ],
 
   // As 4 dúvidas do contato. resposta vazia = lacuna com a dica.
